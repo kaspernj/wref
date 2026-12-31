@@ -30,9 +30,9 @@ class Wref::Implementations::IdClassUnique
       return nil
     end
 
-    if @unique_id
+    if @unique_id && (!object.respond_to?(:__wref_unique_id__) || object.__wref_unique_id__ != @unique_id)
       destroy
-      return nil if !object.respond_to?(:__wref_unique_id__) || object.__wref_unique_id__ != @unique_id
+      return nil
     end
 
     return object
